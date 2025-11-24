@@ -14,8 +14,7 @@ app.get('/', (req, res) => {
     res.json({
         message: 'Vet API is running uwu',
         endpoints: {
-            pets: '/api/pets',
-            appointments: '/api/appointments'
+            pets: '/api/pets'
         }
     });
 });

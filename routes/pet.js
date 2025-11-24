@@ -74,7 +74,7 @@ router.put("/petInformation/:id", async (request , response) => {
     console.log("Updating pet with ID:", petId, "with data:", JSON.stringify(request.body));
 
     try {
-        const { name, species, bread, age, owner_name, owner_phone } = request.body;
+        const { name, species, breed, age, owner_name, owner_phone } = request.body;
 
         if (Number.isNaN(petId) || petId <= 0) {
             return response.status(400).json({ error: 'Invalid pet ID' });
@@ -82,10 +82,10 @@ router.put("/petInformation/:id", async (request , response) => {
 
         const result = await pool.query(
             `UPDATE vet.pets
-            SET name = $1, species = $2, bread =$3, age = $4, owner_name = $5, owner_phone = $6
+            SET name = $1, species = $2, breed =$3, age = $4, owner_name = $5, owner_phone = $6
             WHERE id = $7
             RETURNING *`,
-            [name, species, bread, age, owner_name, owner_phone, petId]
+            [name, species, breed, age, owner_name, owner_phone, petId]
         );
 
         if (result.rows.length === 0) {
