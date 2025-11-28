@@ -10,3 +10,21 @@ CREATE TABLE IF NOT EXISTS vet.pets (
     owner_phone VARCHAR(20),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS vet.appointments (
+    id SERIAL PRIMARY KEY,
+    pet_id INTEGER REFERENCES vet.pets(id) ON DELETE CASCADE,
+    appointment_date TIMESTAMP NOT NULL,
+    reason VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS vet.pet_owner (
+    id SERIAL PRIMARY KEY,
+    pet_id INTEGER REFERENCES vet.pets(id) ON DELETE CASCADE,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20),
+    email VARCHAR(100),
+    address TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
